@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurora Charms</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="navbar">
+      <div class="brand">
+        <a href="home.html">Aurora Charms</a>
+        <small>Build your own jewelry</small>
+      </div>
+
+      <nav class="nav-links">
+        <a href="home.html">Home</a>
+        <a href="index.html">Shop</a>
+        <a href="login.html">Login</a>
+        <a class="nav-cta" href="register.html">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main class="container" style="padding-top:40px;">
+    <section style="max-width:700px;">
+      <h1 style="font-size:2.2rem;margin-bottom:16px;">
+        Design jewelry that’s uniquely yours
+      </h1>
+
+      <p style="color:var(--muted);font-size:1.1rem;margin-bottom:24px;">
+        Aurora Charms lets you build custom necklaces and bracelets by choosing
+        the base, chain, length, and charms that fit your style.
+      </p>
+
+      <a href="index.html" class="nav-cta" style="padding:14px 20px;border-radius:12px;display:inline-block;">
+        Start Building
+      </a>
+    </section>
+
+    <!-- How it works -->
+    <section style="margin-top:60px;">
+      <h2 style="margin-bottom:20px;">How it works</h2>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;">
+        <div class="auth-card">
+          <h3>1. Choose a base</h3>
+          <p class="small">Necklace or bracelet — start with the foundation.</p>
+        </div>
+
+        <div class="auth-card">
+          <h3>2. Customize</h3>
+          <p class="small">Select chain type, length, and compatible charms.</p>
+        </div>
+
+        <div class="auth-card">
+          <h3>3. Order</h3>
+          <p class="small">Review your design and place your order.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section style="margin:60px 0;">
+      <h2>Ready to create your piece?</h2>
+      <p class="small" style="margin-bottom:16px;">
+        Create an account to save designs and place orders.
+      </p>
+      <a href="register.html" class="nav-cta" style="padding:12px 18px;border-radius:10px;">
+        Create account
+      </a>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© <span id="year"></span> Aurora Charms</span>
+      <div class="footer-links">
+        <a href="home.html">Home</a>
+        <a href="index.html">Shop</a>
+        <a href="login.html">Login</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>

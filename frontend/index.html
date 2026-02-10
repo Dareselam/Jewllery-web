@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Document</title>
+</head>
+<body>
+    <header class="site-header">
+        <div class="navbar">
+            <div class="brand">
+            <a href="index.html">Aurora Charms</a>
+            <small>Build your own jewelry</small>
+            </div>
+
+            <nav class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="product.html">Products</a>
+            <a href="login.html">Logout</a>
+            
+            </nav>
+        </div>
+    </header>
+   
+    <main>
+        <div class = "builder">
+            <div class="builder-left">
+                <section>
+                    <h2>1. Base Options</h2>
+                    <div id="baseOptions">
+                        Select a base to continue
+                    </div>
+                </section>
+                <section>
+                    <h2>2.Choose a chain</h2>
+                    <div id="chainOptions">
+                        Select a chain to continue
+                    </div>
+                </section>
+                <section>
+                    <h2>3. Choose Length</h2>
+                    <div id="lengthOptions">
+                        Select a length to continue
+                    </div>
+                </section>
+                <section >
+                    <h2>4. Add charms</h2>
+                    <div id="charmOptions">
+                        Select charms to continue
+                    </div>
+                </section>   
+            </div>
+            <div class="builder-right">
+                <aside>
+                    <section>
+                        <h2>Your build</h2>
+                        <dl>
+                            <dt>Base</dt>
+                            <dd id="baseResult">not selected</dd>
+                            <dt>Chain</dt>
+                            <dd id="chainResult">not selected</dd>
+                            <dt>Length</dt>
+                            <dd id="lengthResult">not selected</dd>
+                            <dt>Charms</dt>
+                            <dd id="charmResult">not</dd>
+                        </dl>
+                        <div>
+                            <span>Total</span>
+                            <strong id="totalResult">€0</strong>
+                        </div>
+                        <button type="button">Add to Cart</button>
+                    </section>
+                </aside>    
+            </div>
+        </div>
+    </main>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>© <span id="year"></span> Aurora Charms</span>
+
+            <div class="footer-links">
+            <a href="index.html">Shop</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+    
+    <script src  ="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>

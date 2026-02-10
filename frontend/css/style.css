@@ -1,0 +1,389 @@
+/* =========================
+   Global / Reset
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f6f6f6;
+  --card: #ffffff;
+  --text: #1b1b1b;
+  --muted: #6b6b6b;
+  --border: #e6e6e6;
+
+  --primary: #111111;
+  --primary-hover: #2b2b2b;
+
+  --radius: 12px;
+}
+
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* Simple layout helper (optional if you want to wrap header/footer later) */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Links */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* =========================
+   Builder Layout
+========================= */
+.builder {
+  max-width: 1100px;
+  margin: 32px auto;
+  padding: 0 16px;
+
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+/* Left sections as cards */
+.builder-left section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+.builder-left h2 {
+  font-size: 1.05rem;
+  margin-bottom: 12px;
+  letter-spacing: 0.2px;
+}
+
+/* Option containers (where buttons are injected) */
+#baseOptions,
+#chainOptions,
+#lengthOptions,
+#charmOptions {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Make option buttons look like selectable items */
+#baseOptions .opt-btn,
+#chainOptions .opt-btn,
+#lengthOptions .opt-btn,
+#charmOptions .opt-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 14px 14px;
+  margin: 10px 0;
+
+  border-radius: 10px;
+  border: 1px solid var(--border);
+
+  background: #fafafa;
+  color: var(--text);
+
+  cursor: pointer;
+}
+
+/* Selected state (your JS toggles .is-selected) */
+.opt-btn.is-selected {
+  border-color: #b9b9b9;
+  outline: 2px solid #d5d5d5;
+  background: #ffffff;
+}
+
+/* Hover (not animation-heavy, just a subtle change) */
+#baseOptions .opt-btn:hover,
+#chainOptions .opt-btn:hover,
+#lengthOptions .opt-btn:hover,
+#charmOptions .opt-btn:hover {
+  background: #f2f2f2;
+}
+
+/* =========================
+   Summary (Right Column)
+========================= */
+.builder-right aside {
+  position: sticky;
+  top: 24px;
+}
+
+.builder-right section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.builder-right h2 {
+  font-size: 1.1rem;
+  margin-bottom: 14px;
+}
+
+/* Summary list */
+dl {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+dt {
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+dd {
+  color: var(--text);
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+
+/* Total row */
+.builder-right section > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+
+  margin-top: 14px;
+  padding-top: 14px;
+
+  border-top: 1px solid var(--border);
+  font-size: 1.05rem;
+}
+
+.builder-right strong {
+  font-size: 1.2rem;
+}
+
+/* Primary button (Add to cart on summary + login/register buttons) */
+button {
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px 14px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: var(--primary);
+  color: #fff;
+
+  font-size: 1rem;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--primary-hover);
+}
+
+/* =========================
+   Auth Pages (Login/Register)
+========================= */
+.auth {
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 16px;
+}
+
+.auth-card {
+  width: min(440px, 100%);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+
+.auth-card h1 {
+  font-size: 1.3rem;
+  margin-bottom: 14px;
+}
+
+.auth-card label {
+  display: block;
+  margin-top: 14px;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 12px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #fff;
+  font-size: 1rem;
+}
+
+.auth-card input:focus {
+  outline: 2px solid #d5d5d5;
+  border-color: #b9b9b9;
+}
+
+.msg {
+  margin-top: 12px;
+  color: #b00020;
+  font-weight: 600;
+}
+
+.small {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* =========================
+   Responsive
+========================= */
+@media (max-width: 900px) {
+  .builder {
+    grid-template-columns: 1fr;
+  }
+
+  .builder-right aside {
+    position: static;
+  }
+}
+/* =========================
+   Header / Navbar
+========================= */
+.site-header {
+  background: rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  backdrop-filter: blur(8px);
+  z-index: 50;
+}
+
+.navbar {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brand a {
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  font-size: 1.05rem;
+  text-decoration: none;
+}
+
+.brand small {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  padding: 8px 10px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--text);
+  border: 1px solid transparent;
+}
+
+.nav-links a:hover {
+  background: #f2f2f2;
+}
+
+.nav-links .nav-cta {
+  background: var(--primary);
+  color: #fff;
+  border: 1px solid var(--primary);
+}
+
+.nav-links .nav-cta:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+/* =========================
+   Footer
+========================= */
+.site-footer {
+  border-top: 1px solid var(--border);
+  margin-top: 40px;
+  background: #fff;
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 18px 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
